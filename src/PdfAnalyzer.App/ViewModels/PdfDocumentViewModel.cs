@@ -77,6 +77,7 @@ public partial class PdfDocumentViewModel : ObservableObject
             SelectedPageIndex = pageNumber - 1;
             _isLoadingDocument = false;
 
+            ContentStreamVm.SourcePageNumber = pageNumber;
             ContentStreamVm.LoadContentStream(page.ContentStream);
             ResourcesVm.LoadResources(page.Resources, page.OptionalContentGroups);
             WeakReferenceMessenger.Default.Send(new PageSelectedMessage(pageNumber, _isLeft));

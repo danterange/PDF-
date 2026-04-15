@@ -43,6 +43,22 @@ public partial class MainViewModel : ObservableObject
         RightDocumentVm = new PdfDocumentViewModel(parsingService, structureService, isLeft: false);
         SearchVm = new SearchViewModel(searchService);
         ComparisonVm = new ComparisonViewModel(comparer);
+
+        // When a search result is clicked: switch to Content Stream tab,
+        // and navigate to the correct page if needed
+        WeakReferenceMessenger.Default.Register<SearchResultSelectedMessage>(this, async (_, msg) =>
+        {
+            var result = msg.Result;
+
+            // If the result is on a different page, navigate first
+            if (LeftDocumentVm.SelectedPage?.PageNumber != result.PageNumber)
+            {
+                await LeftDocumentVm.SelectPageAsync(result.PageNumber);
+            }
+
+            // Switch bottom tab to Content Stream
+            ActiveBottomTab = 0;
+        });
     }
 
     [RelayCommand]
@@ -59,6 +75,10 @@ public partial class MainViewModel : ObservableObject
             LeftDocument = await Task.Run(() => _parsingService.OpenDocument(path));
             await LeftDocumentVm.LoadDocumentAsync(LeftDocument);
             SearchVm.Document = LeftDocument;
+
+            // Pass file path to ContentStreamViewModel for "Apply & Preview"
+            LeftDocumentVm.ContentStreamVm.SourcePdfPath = path;
+
             StatusText = $"{LeftDocument.FileName} - {LeftDocument.PageCount} pages";
             WeakReferenceMessenger.Default.Send(new DocumentOpenedMessage(path, true));
         }
@@ -106,7 +126,7 @@ public partial class MainViewModel : ObservableObject
             ComparisonVm.CompareStreams(
                 LeftDocumentVm.SelectedPage.ContentStream,
                 RightDocumentVm.SelectedPage.ContentStream);
-            ActiveBottomTab = 2; // Switch to comparison tab
+            ActiveBottomTab = 2;
         }
     }
 

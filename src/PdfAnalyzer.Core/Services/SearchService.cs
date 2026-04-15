@@ -1,8 +1,6 @@
+using System.Text;
 using System.Text.RegularExpressions;
 using PdfAnalyzer.Core.Models;
-using UglyToad.PdfPig.Content;
-using UglyToad.PdfPig.Graphics.Operations;
-using UglyToad.PdfPig.Graphics.Operations.TextShowing;
 
 namespace PdfAnalyzer.Core.Services;
 
@@ -36,6 +34,9 @@ public class SearchService : ISearchService
         var text = page.Text;
         var comparison = options.CaseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
 
+        // Build text-to-operator index: accumulate text from each Tj/TJ operator
+        var textOperatorMap = BuildTextOperatorMap(page.ContentStream);
+
         IEnumerable<(int Index, int Length)> matches;
         if (options.UseRegex)
         {
@@ -55,13 +56,13 @@ public class SearchService : ISearchService
             if (options.WholeWord && !IsWholeWord(text, index, length))
                 continue;
 
-            var contextStart = Math.Max(0, index - 20);
-            var contextEnd = Math.Min(text.Length, index + length + 20);
+            var contextStart = Math.Max(0, index - 30);
+            var contextEnd = Math.Min(text.Length, index + length + 30);
             var contextBefore = text[contextStart..index];
             var contextAfter = text[(index + length)..contextEnd];
 
-            // Find corresponding content stream operator
-            var operatorIndex = FindOperatorForTextPosition(page.ContentStream, matchedText);
+            // Find corresponding content stream operator by character offset
+            var operatorIndex = FindOperatorByCharOffset(textOperatorMap, index);
 
             results.Add(new SearchResult
             {
@@ -75,6 +76,119 @@ public class SearchService : ISearchService
         }
 
         return results;
+    }
+
+    /// <summary>
+    /// Build a map of (charStartOffset, charEndOffset, operatorIndex) by walking
+    /// all TextShowing operators and accumulating their text content in order.
+    /// This lets us map any character position in page.Text to its source operator.
+    /// </summary>
+    private static List<(int Start, int End, int OperatorIndex)> BuildTextOperatorMap(ContentStreamModel stream)
+    {
+        var map = new List<(int Start, int End, int OperatorIndex)>();
+        var sb = new StringBuilder();
+
+        foreach (var op in stream.Operators)
+        {
+            if (op.Category != OperatorCategory.TextShowing) continue;
+
+            var startPos = sb.Length;
+
+            // Extract raw text from the operand (strip PDF string delimiters)
+            foreach (var operand in op.Operands)
+            {
+                var text = StripPdfStringDelimiters(operand);
+                if (!string.IsNullOrEmpty(text))
+                    sb.Append(text);
+            }
+
+            var endPos = sb.Length;
+            if (endPos > startPos)
+            {
+                map.Add((startPos, endPos, op.Index));
+            }
+        }
+
+        return map;
+    }
+
+    private static string StripPdfStringDelimiters(string operand)
+    {
+        if (string.IsNullOrEmpty(operand)) return string.Empty;
+
+        // Handle (...) string
+        if (operand.StartsWith('(') && operand.EndsWith(')'))
+        {
+            var inner = operand[1..^1];
+            // Unescape PDF string
+            return inner.Replace("\\(", "(").Replace("\\)", ")").Replace("\\\\", "\\");
+        }
+
+        // Handle TJ array like [(text) 10 (more)]
+        if (operand.StartsWith('['))
+        {
+            var sb = new StringBuilder();
+            int i = 0;
+            while (i < operand.Length)
+            {
+                if (operand[i] == '(')
+                {
+                    int end = FindClosingParen(operand, i);
+                    if (end > i)
+                    {
+                        var inner = operand[(i + 1)..end];
+                        sb.Append(inner.Replace("\\(", "(").Replace("\\)", ")").Replace("\\\\", "\\"));
+                        i = end + 1;
+                        continue;
+                    }
+                }
+                i++;
+            }
+            return sb.ToString();
+        }
+
+        return string.Empty;
+    }
+
+    private static int FindClosingParen(string s, int openPos)
+    {
+        int depth = 0;
+        for (int i = openPos; i < s.Length; i++)
+        {
+            if (s[i] == '(' && (i == 0 || s[i - 1] != '\\')) depth++;
+            else if (s[i] == ')' && (i == 0 || s[i - 1] != '\\'))
+            {
+                depth--;
+                if (depth == 0) return i;
+            }
+        }
+        return s.Length - 1;
+    }
+
+    private static int FindOperatorByCharOffset(List<(int Start, int End, int OperatorIndex)> map, int charOffset)
+    {
+        // Page.Text may include spaces/newlines not present in stream text,
+        // so do best-effort: find operator whose accumulated text range covers charOffset,
+        // or fall back to proportional mapping.
+        foreach (var (start, end, opIdx) in map)
+        {
+            if (charOffset >= start && charOffset < end)
+                return opIdx;
+        }
+
+        // Fallback: proportional mapping based on position ratio
+        if (map.Count > 0)
+        {
+            int totalChars = map[^1].End;
+            if (totalChars > 0)
+            {
+                double ratio = (double)charOffset / totalChars;
+                int idx = Math.Clamp((int)(ratio * map.Count), 0, map.Count - 1);
+                return map[idx].OperatorIndex;
+            }
+        }
+
+        return -1;
     }
 
     private static IEnumerable<(int Index, int Length)> FindAllOccurrences(string text, string query, StringComparison comparison)
@@ -97,19 +211,5 @@ public class SearchService : ISearchService
         if (end < text.Length && char.IsLetterOrDigit(text[end]))
             return false;
         return true;
-    }
-
-    private static int FindOperatorForTextPosition(ContentStreamModel stream, string matchedText)
-    {
-        for (int i = 0; i < stream.Operators.Count; i++)
-        {
-            var op = stream.Operators[i];
-            if (op.Category == OperatorCategory.TextShowing)
-            {
-                if (op.Operands.Any(o => o.Contains(matchedText, StringComparison.OrdinalIgnoreCase)))
-                    return i;
-            }
-        }
-        return -1;
     }
 }
