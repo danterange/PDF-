@@ -1,0 +1,68 @@
+<UserControl x:Class="PdfAnalyzer.App.Views.ResourceInspectorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:PdfAnalyzer.App.ViewModels">
+    <DockPanel>
+        <!-- Fonts Section -->
+        <Expander DockPanel.Dock="Top" Header="Fonts" IsExpanded="True" Margin="4">
+            <DataGrid ItemsSource="{Binding Fonts}" AutoGenerateColumns="False" IsReadOnly="True"
+                      FontSize="11" MaxHeight="200" CanUserSortColumns="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="70"/>
+                    <DataGridTextColumn Header="BaseFont" Binding="{Binding BaseFont}" Width="120"/>
+                    <DataGridTextColumn Header="Subtype" Binding="{Binding Subtype}" Width="70"/>
+                    <DataGridTextColumn Header="Encoding" Binding="{Binding Encoding}" Width="70"/>
+                    <DataGridCheckBoxColumn Header="ToUnicode" Binding="{Binding HasToUnicode}" Width="60"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Expander>
+
+        <!-- Images Section -->
+        <Expander DockPanel.Dock="Top" Header="Images" IsExpanded="True" Margin="4">
+            <DataGrid ItemsSource="{Binding Images}" AutoGenerateColumns="False" IsReadOnly="True"
+                      FontSize="11" MaxHeight="200">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="70"/>
+                    <DataGridTextColumn Header="Width" Binding="{Binding Width}" Width="55"/>
+                    <DataGridTextColumn Header="Height" Binding="{Binding Height}" Width="55"/>
+                    <DataGridTextColumn Header="ColorSpace" Binding="{Binding ColorSpace}" Width="80"/>
+                    <DataGridTextColumn Header="BPC" Binding="{Binding BitsPerComponent}" Width="40"/>
+                    <DataGridTextColumn Header="Filter" Binding="{Binding Filter}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Expander>
+
+        <!-- Form XObjects Section -->
+        <Expander DockPanel.Dock="Top" Header="Form XObjects" IsExpanded="False" Margin="4">
+            <DataGrid ItemsSource="{Binding FormXObjects}" AutoGenerateColumns="False" IsReadOnly="True"
+                      FontSize="11" MaxHeight="150">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="100"/>
+                    <DataGridTextColumn Header="Subtype" Binding="{Binding Subtype}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Expander>
+
+        <!-- ExtGState Section -->
+        <Expander DockPanel.Dock="Top" Header="ExtGState" IsExpanded="False" Margin="4">
+            <DataGrid ItemsSource="{Binding ExtGState}" AutoGenerateColumns="False" IsReadOnly="True"
+                      FontSize="11" MaxHeight="150">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Key" Binding="{Binding Key}" Width="100"/>
+                    <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Expander>
+
+        <!-- ColorSpaces Section -->
+        <Expander Header="ColorSpaces" IsExpanded="False" Margin="4">
+            <DataGrid ItemsSource="{Binding ColorSpaces}" AutoGenerateColumns="False" IsReadOnly="True"
+                      FontSize="11" MaxHeight="150">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Key" Binding="{Binding Key}" Width="100"/>
+                    <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Expander>
+    </DockPanel>
+</UserControl>

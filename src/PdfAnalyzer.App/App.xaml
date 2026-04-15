@@ -1,0 +1,12 @@
+<Application x:Class="PdfAnalyzer.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:PdfAnalyzer.App.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+            <converters:DiffChangeTypeToBrushConverter x:Key="DiffToBrush"/>
+            <converters:OperatorCategoryToColorConverter x:Key="CategoryToColor"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

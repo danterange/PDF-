@@ -1,0 +1,47 @@
+<UserControl x:Class="PdfAnalyzer.App.Views.StructureTreeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:PdfAnalyzer.App.ViewModels">
+    <DockPanel>
+        <!-- View Switcher -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4">
+            <RadioButton Content="Object Tree" IsChecked="True"
+                         Command="{Binding SwitchViewCommand}" CommandParameter="ObjectTree" Margin="4,0"/>
+            <RadioButton Content="Page Tree"
+                         Command="{Binding SwitchViewCommand}" CommandParameter="PageTree" Margin="4,0"/>
+            <RadioButton Content="XRef Table"
+                         Command="{Binding SwitchViewCommand}" CommandParameter="XRef" Margin="4,0"/>
+        </StackPanel>
+
+        <Grid>
+            <!-- Object/Page Tree -->
+            <TreeView ItemsSource="{Binding RootNodes}"
+                      Visibility="{Binding ActiveView, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}"
+                      FontFamily="Consolas" FontSize="11">
+                <TreeView.ItemTemplate>
+                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Label}" FontWeight="Bold" Foreground="DarkBlue"/>
+                            <TextBlock Text=" : " Foreground="Gray"/>
+                            <TextBlock Text="{Binding ObjectType}" Foreground="Purple" Margin="0,0,4,0"/>
+                            <TextBlock Text="{Binding Value}" Foreground="DarkGreen" MaxWidth="200"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </HierarchicalDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
+
+            <!-- XRef Table (shown when ActiveView == 2) -->
+            <DataGrid ItemsSource="{Binding XRefEntries}" AutoGenerateColumns="False" IsReadOnly="True"
+                      FontFamily="Consolas" FontSize="11"
+                      Visibility="{Binding ActiveView, Converter={StaticResource BoolToVisibility}}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Object #" Binding="{Binding ObjectNumber}" Width="80"/>
+                    <DataGridTextColumn Header="Gen" Binding="{Binding Generation}" Width="50"/>
+                    <DataGridTextColumn Header="Byte Offset" Binding="{Binding ByteOffset}" Width="100"/>
+                    <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="50"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,20 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+.vs/
+
+## NuGet
+*.nupkg
+packages/
+
+## Build
+*.dll
+*.exe
+*.pdb
+
+## IDE
+.idea/
+*.sln.DotSettings.user

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter</value></resheader>
+
+  <!-- Main Window -->
+  <data name="AppTitle" xml:space="preserve"><value>PDF 分析工具</value></data>
+  <data name="OpenPdf1" xml:space="preserve"><value>打开 PDF 1</value></data>
+  <data name="OpenPdf2" xml:space="preserve"><value>打开 PDF 2</value></data>
+  <data name="Compare" xml:space="preserve"><value>比较</value></data>
+  <data name="Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>输入搜索文本...</value></data>
+
+  <!-- Tabs -->
+  <data name="TabContentStream" xml:space="preserve"><value>内容流</value></data>
+  <data name="TabSearchResults" xml:space="preserve"><value>搜索结果</value></data>
+  <data name="TabComparison" xml:space="preserve"><value>比较</value></data>
+  <data name="TabResources" xml:space="preserve"><value>资源</value></data>
+  <data name="TabLayers" xml:space="preserve"><value>图层</value></data>
+  <data name="TabStructure" xml:space="preserve"><value>结构</value></data>
+
+  <!-- Content Stream -->
+  <data name="ColIndex" xml:space="preserve"><value>#</value></data>
+  <data name="ColOperator" xml:space="preserve"><value>操作符</value></data>
+  <data name="ColCategory" xml:space="preserve"><value>类别</value></data>
+  <data name="ColOperands" xml:space="preserve"><value>操作数</value></data>
+  <data name="ColRaw" xml:space="preserve"><value>原始内容</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>所有类别</value></data>
+
+  <!-- Resources -->
+  <data name="Fonts" xml:space="preserve"><value>字体</value></data>
+  <data name="Images" xml:space="preserve"><value>图片</value></data>
+  <data name="XObjects" xml:space="preserve"><value>XObject</value></data>
+
+  <!-- Search -->
+  <data name="CaseSensitive" xml:space="preserve"><value>区分大小写</value></data>
+  <data name="WholeWord" xml:space="preserve"><value>全词匹配</value></data>
+  <data name="UseRegex" xml:space="preserve"><value>正则</value></data>
+  <data name="ResultCount" xml:space="preserve"><value>找到 {0} 个结果</value></data>
+  <data name="Page" xml:space="preserve"><value>页面</value></data>
+
+  <!-- Comparison -->
+  <data name="Added" xml:space="preserve"><value>新增</value></data>
+  <data name="Removed" xml:space="preserve"><value>删除</value></data>
+  <data name="Unchanged" xml:space="preserve"><value>未变</value></data>
+  <data name="NextDiff" xml:space="preserve"><value>下一个差异</value></data>
+  <data name="PrevDiff" xml:space="preserve"><value>上一个差异</value></data>
+  <data name="LeftPage" xml:space="preserve"><value>左侧页面</value></data>
+  <data name="RightPage" xml:space="preserve"><value>右侧页面</value></data>
+
+  <!-- Structure -->
+  <data name="ObjectTree" xml:space="preserve"><value>对象树</value></data>
+  <data name="PageTree" xml:space="preserve"><value>页面树</value></data>
+  <data name="CrossRefTable" xml:space="preserve"><value>交叉引用表</value></data>
+
+  <!-- General -->
+  <data name="Loading" xml:space="preserve"><value>加载中...</value></data>
+  <data name="Error" xml:space="preserve"><value>错误</value></data>
+  <data name="NoDocument" xml:space="preserve"><value>未加载文档</value></data>
+  <data name="Language" xml:space="preserve"><value>语言</value></data>
+  <data name="File" xml:space="preserve"><value>文件</value></data>
+  <data name="View" xml:space="preserve"><value>视图</value></data>
+  <data name="Tools" xml:space="preserve"><value>工具</value></data>
+</root>
